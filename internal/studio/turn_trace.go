@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"unicode/utf8"
 
-	"task-platform/internal/storymemory"
+	"github.com/danfeideliaoji/Lore/internal/storymemory"
 )
 
 type traceKey struct{}

@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"task-platform/internal/sillytavern"
+	"github.com/danfeideliaoji/Lore/internal/sillytavern"
 )
 
 func TestImportUsesNameWithoutLosingEntryIdentity(t *testing.T) {

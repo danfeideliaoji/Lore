@@ -2,9 +2,9 @@ package studio
 
 import (
 	"context"
+	"github.com/danfeideliaoji/Lore/internal/project"
+	"github.com/danfeideliaoji/Lore/internal/storymemory"
 	"net/http"
-	"task-platform/internal/project"
-	"task-platform/internal/storymemory"
 )
 
 func (s *Service) DeleteProject(ctx context.Context, id, storyID, revision string, expectedTurn int) (ProjectSnapshot, error) {

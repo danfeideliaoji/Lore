@@ -10,10 +10,10 @@ import (
 	"reflect"
 	"strings"
 
-	"task-platform/internal/project"
-	"task-platform/internal/sillytavern"
-	"task-platform/internal/storymemory"
-	"task-platform/internal/worldbook"
+	"github.com/danfeideliaoji/Lore/internal/project"
+	"github.com/danfeideliaoji/Lore/internal/sillytavern"
+	"github.com/danfeideliaoji/Lore/internal/storymemory"
+	"github.com/danfeideliaoji/Lore/internal/worldbook"
 )
 
 type ProjectSnapshot struct {

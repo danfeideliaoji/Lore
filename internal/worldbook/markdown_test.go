@@ -12,7 +12,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"task-platform/internal/sillytavern"
+	"github.com/danfeideliaoji/Lore/internal/sillytavern"
 )
 
 func TestMarkdownBodyAndLineEndings(t *testing.T) {

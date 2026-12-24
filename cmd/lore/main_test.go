@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"task-platform/internal/studio"
-	"task-platform/internal/worldbook"
+	"github.com/danfeideliaoji/Lore/internal/studio"
+	"github.com/danfeideliaoji/Lore/internal/worldbook"
 )
 
 func TestOpenServiceRestoresBeforeEnvironmentPreload(t *testing.T) {

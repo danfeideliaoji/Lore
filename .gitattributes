@@ -1,6 +1,5 @@
 * text=auto
 *.go text eol=lf
-*.proto text eol=lf
 *.png binary
 
 # Keep local development records out of git archive.

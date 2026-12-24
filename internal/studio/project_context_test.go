@@ -3,10 +3,10 @@ package studio
 import (
 	"context"
 	"errors"
+	"github.com/danfeideliaoji/Lore/internal/project"
+	"github.com/danfeideliaoji/Lore/internal/worldbook"
 	"path/filepath"
 	"strings"
-	"task-platform/internal/project"
-	"task-platform/internal/worldbook"
 	"testing"
 )
 

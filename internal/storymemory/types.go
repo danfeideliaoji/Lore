@@ -4,7 +4,7 @@ package storymemory
 import (
 	"encoding/json"
 	"errors"
-	"task-platform/internal/sillytavern"
+	"github.com/danfeideliaoji/Lore/internal/sillytavern"
 )
 
 const (

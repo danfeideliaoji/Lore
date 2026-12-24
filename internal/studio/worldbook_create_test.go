@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"task-platform/internal/studio"
-	"task-platform/internal/worldbook"
+	"github.com/danfeideliaoji/Lore/internal/studio"
+	"github.com/danfeideliaoji/Lore/internal/worldbook"
 )
 
 func TestWorldBookCreationHTTPIsIdempotentAndUsedAfterRestart(t *testing.T) {

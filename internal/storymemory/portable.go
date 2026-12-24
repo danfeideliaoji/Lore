@@ -3,7 +3,7 @@ package storymemory
 import (
 	"context"
 
-	"task-platform/internal/sillytavern"
+	"github.com/danfeideliaoji/Lore/internal/sillytavern"
 )
 
 // PortableStory keeps the effective session and the ordered changes needed

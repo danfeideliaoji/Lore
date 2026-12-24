@@ -8,7 +8,7 @@ import (
 	"sync"
 	"testing"
 
-	"task-platform/internal/studio"
+	"github.com/danfeideliaoji/Lore/internal/studio"
 )
 
 func TestService_EndToEnd(t *testing.T) {

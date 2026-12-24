@@ -12,8 +12,8 @@ import (
 	"strings"
 	"testing"
 
-	"task-platform/internal/storymemory"
-	"task-platform/internal/worldbook"
+	"github.com/danfeideliaoji/Lore/internal/storymemory"
+	"github.com/danfeideliaoji/Lore/internal/worldbook"
 )
 
 func TestContextRoundTrip(t *testing.T) {

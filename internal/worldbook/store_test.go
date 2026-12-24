@@ -11,7 +11,7 @@ import (
 	"sync"
 	"testing"
 
-	"task-platform/internal/sillytavern"
+	"github.com/danfeideliaoji/Lore/internal/sillytavern"
 )
 
 const sampleBook = `{"name":"../修仙世界","unknown":{"rule":"preserved"},"entries":[{"uid":7,"name":"同名","keys":["宗门"],"secondary_keys":["山门"],"enabled":true,"content":"  青云宗\n---\n原始正文\n","extension":{"script":"never execute"}},{"uid":7,"name":"同名","enabled":false,"content":"禁用正文"},{"content":""}]}`

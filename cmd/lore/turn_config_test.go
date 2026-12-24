@@ -1,7 +1,7 @@
 package main
 
 import (
-	"task-platform/internal/studio"
+	"github.com/danfeideliaoji/Lore/internal/studio"
 	"testing"
 )
 

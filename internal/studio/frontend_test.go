@@ -1,9 +1,9 @@
 package studio_test
 
 import (
+	"github.com/danfeideliaoji/Lore/internal/studio"
 	"net/http/httptest"
 	"strings"
-	"task-platform/internal/studio"
 	"testing"
 )
 

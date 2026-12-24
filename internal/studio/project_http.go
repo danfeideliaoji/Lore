@@ -3,10 +3,10 @@ package studio
 import (
 	"encoding/json"
 	"errors"
+	"github.com/danfeideliaoji/Lore/internal/project"
 	"io"
 	"net/http"
 	"os"
-	"task-platform/internal/project"
 )
 
 func (s *Server) projectBody(w http.ResponseWriter, r *http.Request, value any) bool {

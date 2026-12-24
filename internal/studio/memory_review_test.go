@@ -12,7 +12,7 @@ import (
 	"sync"
 	"testing"
 
-	"task-platform/internal/storymemory"
+	"github.com/danfeideliaoji/Lore/internal/storymemory"
 )
 
 type memoryRoundTripper func(*http.Request) (*http.Response, error)

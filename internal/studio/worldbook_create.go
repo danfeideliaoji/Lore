@@ -3,7 +3,7 @@ package studio
 import (
 	"context"
 	"errors"
-	"task-platform/internal/worldbook"
+	"github.com/danfeideliaoji/Lore/internal/worldbook"
 )
 
 func (s *Service) FindCreatedWorldBookEntry(ctx context.Context, story, scope, id, requestID string) (worldbook.Entry, error) {

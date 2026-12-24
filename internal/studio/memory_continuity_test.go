@@ -10,8 +10,8 @@ import (
 	"testing"
 	"unicode/utf8"
 
-	"task-platform/internal/sillytavern"
-	"task-platform/internal/storymemory"
+	"github.com/danfeideliaoji/Lore/internal/sillytavern"
+	"github.com/danfeideliaoji/Lore/internal/storymemory"
 )
 
 func TestMemoryContextExplainsKnowledgeUpdatesAndBeliefBoundary(t *testing.T) {

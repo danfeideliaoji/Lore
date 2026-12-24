@@ -7,8 +7,8 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"task-platform/internal/sillytavern"
-	"task-platform/internal/storymemory"
+	"github.com/danfeideliaoji/Lore/internal/sillytavern"
+	"github.com/danfeideliaoji/Lore/internal/storymemory"
 )
 
 func roleplayInstruction(character string) string {

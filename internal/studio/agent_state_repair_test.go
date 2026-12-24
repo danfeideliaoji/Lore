@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"task-platform/internal/storymemory"
+	"github.com/danfeideliaoji/Lore/internal/storymemory"
 )
 
 func TestStateRepairLiveReturnCannotDropTransferAndGoal(t *testing.T) {

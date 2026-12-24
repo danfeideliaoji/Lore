@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"task-platform/internal/studio"
+	"github.com/danfeideliaoji/Lore/internal/studio"
 )
 
 const webOpeningCard = `{"data":{"name":"开场测试","first_mes":"<!doctype html><html><body>职业菜单</body></html>","alternate_greetings":["<customized>职业</customized>","<gametxt>海风吹过码头。</gametxt><JSONPatch>[]</JSONPatch>","<gametxt>雪落在北境。</gametxt><% state.hp=10 %>"]}}`

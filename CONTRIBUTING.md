@@ -1,6 +1,6 @@
 # 参与 Lore 开发
 
-从 [README](README.md) 运行示例。改动前可按[代码地图](docs/implementation.md)定位入口，并查阅[项目设计](docs/design.md)。若变更存档格式、HTTP 契约或任务语义，请同步更新设计和兼容性测试。
+从 [README](README.md) 运行示例。改动前可按[代码地图](docs/implementation.md)定位入口，并查阅[项目设计](docs/design.md)。若变更存档格式、HTTP 契约或回合提交规则，请同步更新设计和兼容性测试。
 
 ## 复现与提交
 
@@ -13,7 +13,8 @@
 在仓库根目录运行。需要 Go 1.24+ 和 Node.js 22+。竞态检测还需要启用 CGO 并安装适用的 C 编译器。前端使用 Node 内置测试框架，无需安装 npm 包。
 
 ```sh
-gofmt -l cmd internal api
+gofmt -l cmd internal
+go mod tidy -diff
 go test -count=1 ./...
 go test -race -count=1 ./...
 go vet ./...
@@ -41,4 +42,12 @@ node --test scripts/tests/*.test.mjs
 node scripts/studio-streaming-acceptance.mjs
 ```
 
-未设置程序路径时，Node 测试中的联调用例会跳过，独立流式脚本则会查找 `bin/Lore.exe`。MySQL、Compose、外部 Worker 和真实角色卡测试另有前置条件，请查看 [任务平台运行](docs/task-platform.md) 和 [世界书](docs/worldbook-markdown.md)。只在专用测试环境中运行数据库与故障实验。
+未设置程序路径时，Node 测试中的联调用例会跳过，独立流式脚本则会查找 `bin/Lore.exe`。
+
+## 角色卡与世界书
+
+`TestLocalCardAcceptance` 默认导入 [示例卡](examples/old-house.json)，在临时目录检查条目编辑、重导入、检索和禁用。要检查自己的角色卡，可将 `LORE_WORLDBOOK_CARD` 设为含非空世界书的卡片绝对路径，再运行以下命令。测试结束后请取消该环境变量，避免后续测试读取个人文件。
+
+```sh
+go test -count=1 -run '^TestLocalCardAcceptance$' ./internal/worldbook
+```

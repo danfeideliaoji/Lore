@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	"task-platform/internal/studio"
+	"github.com/danfeideliaoji/Lore/internal/studio"
 )
 
 func TestCharacterHTTPFullTextRetryAndRecovery(t *testing.T) {

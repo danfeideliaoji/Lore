@@ -9,10 +9,10 @@ import (
 	"strings"
 	"testing"
 
-	"task-platform/internal/sillytavern"
-	"task-platform/internal/storymemory"
-	"task-platform/internal/studio"
-	"task-platform/internal/worldbook"
+	"github.com/danfeideliaoji/Lore/internal/sillytavern"
+	"github.com/danfeideliaoji/Lore/internal/storymemory"
+	"github.com/danfeideliaoji/Lore/internal/studio"
+	"github.com/danfeideliaoji/Lore/internal/worldbook"
 )
 
 const editableCard = `{"data":{"name":"柳寒衣","character_book":{"name":"世界书","entries":[{"name":"钥匙归属","keys":["钥匙"],"enabled":true,"content":"初始设定","uid":1},{"name":"后山","keys":["后山"],"content":"旧屋在后山"}]}}}`

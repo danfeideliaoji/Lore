@@ -15,7 +15,7 @@ import (
 	"syscall"
 	"time"
 
-	"task-platform/internal/studio"
+	"github.com/danfeideliaoji/Lore/internal/studio"
 )
 
 // Explicitly empty values also override settings inherited from older versions.

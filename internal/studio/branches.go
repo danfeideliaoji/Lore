@@ -7,8 +7,8 @@ import (
 	"strconv"
 	"strings"
 
-	"task-platform/internal/sillytavern"
-	"task-platform/internal/storymemory"
+	"github.com/danfeideliaoji/Lore/internal/sillytavern"
+	"github.com/danfeideliaoji/Lore/internal/storymemory"
 )
 
 type branchRequest struct {

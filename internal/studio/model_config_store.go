@@ -10,7 +10,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"task-platform/internal/storymemory"
+	"github.com/danfeideliaoji/Lore/internal/storymemory"
 )
 
 const maxModelConfigBytes = 64 * 1024

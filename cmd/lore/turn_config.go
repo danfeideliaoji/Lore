@@ -2,8 +2,8 @@ package main
 
 import (
 	"fmt"
+	"github.com/danfeideliaoji/Lore/internal/studio"
 	"strconv"
-	"task-platform/internal/studio"
 )
 
 func configureTurnEnvironment(cfg *studio.LLMConfig) error {

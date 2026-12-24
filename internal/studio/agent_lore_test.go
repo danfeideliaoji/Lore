@@ -12,7 +12,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"task-platform/internal/studio"
+	"github.com/danfeideliaoji/Lore/internal/studio"
 )
 
 func loreReply(w http.ResponseWriter, id, name, args, body string) {

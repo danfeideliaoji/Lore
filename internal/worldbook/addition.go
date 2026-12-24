@@ -9,7 +9,7 @@ import (
 	"reflect"
 	"strings"
 
-	"task-platform/internal/sillytavern"
+	"github.com/danfeideliaoji/Lore/internal/sillytavern"
 )
 
 // Additions share one atomic publication boundary with their creation receipts.

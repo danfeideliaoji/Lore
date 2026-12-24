@@ -1,4 +1,4 @@
-.PHONY: fmt-check test race vet build proto proto-check check
+.PHONY: fmt-check test race vet build check
 
 fmt-check:
 	powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/check.ps1 fmt-check
@@ -14,12 +14,6 @@ vet:
 
 build:
 	powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/check.ps1 build
-
-proto:
-	powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/proto.ps1 generate
-
-proto-check:
-	powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/proto.ps1 check
 
 check:
 	powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/check.ps1 check

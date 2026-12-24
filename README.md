@@ -8,7 +8,7 @@ Lore 是一款在本机浏览器中使用的 AI 小说创作与角色扮演工�
 
 ## 第一次运行
 
-安装 **Go 1.24 或更高版本**，在源码根目录运行以下命令。首次运行需要下载 Go 依赖。网页已嵌入程序，无需安装 Node.js、Docker、MySQL 或 Redis。
+安装 **Go 1.24 或更高版本**，在源码根目录运行以下命令。首次运行需要下载 Go 依赖。网页和 SQLite 已嵌入程序，运行时只需启动 Lore。
 
 ```sh
 go run ./cmd/lore
@@ -47,10 +47,9 @@ go build -trimpath -o bin/Lore.exe ./cmd/lore
 | 换端口、配置模型、排查启动问题 | [使用指南](docs/studio.md) · [常见问题](docs/studio.md#常见问题) |
 | 了解世界书、状态与摘要 | [世界书](docs/worldbook-markdown.md) · [故事记忆](docs/story-memory.md) |
 | 接入其他客户端 | [HTTP 接口与流式响应](docs/studio-api.md) |
+| 跟着一次行动读懂源码 | [源码阅读路线](docs/learning-guide.md) |
 | 修改代码或运行测试 | [贡献指南](CONTRIBUTING.md) · [代码地图](docs/implementation.md) · [设计约束](docs/design.md) |
 | 报告安全问题 | [安全说明](SECURITY.md) |
-
-仓库还包含独立的 Go 分布式任务平台，模块名沿用 `task-platform`。它提供幂等提交、租约重派和至少一次执行，业务处理器需自行保证副作用幂等。Lore 直接调用模型，运行时无需启动这个平台。详见[平台部署](docs/task-platform.md)、[处理器开发](docs/handler-guide.md)和[源码阅读路线](docs/learning-guide.md)。
 
 ## 许可与致谢
 

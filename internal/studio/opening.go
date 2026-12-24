@@ -6,7 +6,7 @@ import (
 	"regexp"
 	"strings"
 
-	"task-platform/internal/sillytavern"
+	"github.com/danfeideliaoji/Lore/internal/sillytavern"
 )
 
 // Narrative extraction follows Denova's character_card_sanitize.go. This is

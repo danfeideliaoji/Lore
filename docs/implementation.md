@@ -8,9 +8,8 @@ Lore 的入口是 `cmd/lore`，网页随 Go 程序嵌入。作品各自持有 SQ
 
 | 部分 | 已实现 | 待验证或未实现 |
 | --- | --- | --- |
-| M0–M8 任务平台 | MySQL 状态/审计、幂等、租约/fencing、重试、mTLS、有界 Worker、Redis 恢复、可观测性、Compose/kind 学习环境 | 保持单 Coordinator、at-least-once；不扩展设计中的排除项 |
-| C1–C7 内容业务 | 卡片解析、世界书 Markdown/编辑、作品与手写章节、故事日志/状态/摘要/恢复；SQLite 存档 | 无自动章节生成、向量记忆或生产导入预览 |
-| C8 默认 agent | 原生提交/回执、一次有效响应完成、缺失模块补交、跨轮计划、规划/预算设置 | 真实接口工具兼容性和长程叙事质量尚未验收 |
+| 作品与存档 | 卡片解析、世界书 Markdown/编辑、作品与手写章节、故事日志/状态/摘要/恢复；SQLite 存档 | 无自动章节生成、向量记忆或生产导入预览 |
+| 互动生成 | 原生提交/回执、一次有效响应完成、缺失模块补交、跨轮计划、规划/预算设置 | 真实接口工具兼容性和长程叙事质量尚未验收 |
 | Agent 世界书查阅 | Denova 风格目录、关键词 OR/AND、按 ID/唯一名称读取、正文分页、有界只读快照、流式状态与回合记录 | 真实模型选材与长程叙事效果未验收；搜索为字面子串，不是向量检索 |
 | 作品 Skill | 网页新建/编辑/移除文风说明、按作品勾选、草稿恢复、下一轮启用全文注入 | 本地编写入口；真实模型遵循效果与移动端人工验收待完成 |
 | 长篇状态字段 | 故事级人物/世界字段、六种值类型、手动初始值与修正、三种题材预设、模型提交、日志恢复、进度及排序 | Denova 完整模板和特质系统未移植；真实模型长程状态效果待验收 |
@@ -45,20 +44,11 @@ Lore 的入口是 `cmd/lore`，网页随 Go 程序嵌入。作品各自持有 SQ
 | `internal/studio/index.html`、`internal/studio/assets/` | Go 内嵌的实际网页 |
 | `internal/studio/assets/workbench.mjs` | 页签、显示偏好、专注阅读、响应式抽屉与输入框布局 |
 | `internal/studio/assets/action-stream.mjs`、`live-turn.mjs` | SSE 字节解码、身份/序号校验、独立预览与逐帧渲染 |
-| `internal/domain/` | 任务状态、提交比较、attempt/token、退避 |
-| `internal/storage/mysql/` | 显式事务、条件写、行映射、审计与恢复分页 |
-| `internal/coordinator/`、`internal/schedule/` | 任务用例、租约过期与 Redis 投影恢复 |
-| `internal/worker/`、`internal/transport/grpc/` | 固定槽位、续租/上报、mTLS RPC |
-| `cmd/coordinator/`、`cmd/worker/` | 平台依赖组装和关闭 |
-| `cmd/taskctl/`、`cmd/loadgen/` | 管理 RPC 客户端、有界 echo 压测 |
-| `internal/example/fulfillment/`、`internal/example/debugsleep/` | 业务幂等/fencing 示例、可取消故障延迟 |
-| `internal/lifecycle/`、`internal/config/`、`internal/observability/` | 后台任务退出、配置校验和固定标签观测 |
-| `migrations/`、`internal/e2e/`、`deploy/kubernetes/` | schema、外部服务验收、kind 学习部署 |
 
-网页经持久服务生成；`NewService` 的无存档调用保留给已有嵌入/测试调用方，不是网页启动入口。主故事链路是 `SendActionRequest → 按需摘要/上下文 → agentTurn → journal.CommitContext`。已确认请求先返回原结果，新行动才读取作品资料。任务链路为 `RPC → Coordinator → MySQL 事务 → best-effort Redis`；Worker 只经 RPC 领取/续租/报告。
+网页经持久服务生成；`NewService` 的无存档调用保留给已有嵌入/测试调用方，不是网页启动入口。主故事链路是 `SendActionRequest → 按需摘要/上下文 → agentTurn → journal.CommitContext`。已确认请求先返回原结果，新行动才读取作品资料。
 
 ## 验证范围
 
-[贡献指南](../CONTRIBUTING.md)列出了全库测试、竞态检查及本地模拟模型的联调方式。CI 配置见 [ci.yml](../.github/workflows/ci.yml)。外部数据库、容器和实际模型需要各自的运行条件，跳过的项目应单独记录。真实模型的长程叙事质量尚未完成验收。
+[贡献指南](../CONTRIBUTING.md)列出了 Go 测试、竞态检测和网页联调的复跑方式。[持续集成](../.github/workflows/ci.yml)使用示例角色卡和本地模拟模型，检查世界书往返、分支切换、流式预览和重启恢复。真实模型的长程叙事质量需独立评估。
 
-更多内容见[源码阅读路线](learning-guide.md)和[平台运行](task-platform.md)。
+第一次读源码可以从[一轮故事的处理流程](learning-guide.md)开始。

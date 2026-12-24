@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"task-platform/internal/studio"
+	"github.com/danfeideliaoji/Lore/internal/studio"
 )
 
 func TestAgentOnlyRejectsRemovedModeWithoutChangingConfig(t *testing.T) {

@@ -10,7 +10,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"task-platform/internal/storymemory"
+	"github.com/danfeideliaoji/Lore/internal/storymemory"
 )
 
 func TestConfirmedRetryDoesNotReadCurrentProjectMetadata(t *testing.T) {

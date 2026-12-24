@@ -12,9 +12,9 @@ import (
 	"path/filepath"
 	"strconv"
 
-	"task-platform/internal/project"
-	"task-platform/internal/storymemory"
-	"task-platform/internal/worldbook"
+	"github.com/danfeideliaoji/Lore/internal/project"
+	"github.com/danfeideliaoji/Lore/internal/storymemory"
+	"github.com/danfeideliaoji/Lore/internal/worldbook"
 )
 
 const contextLimit = 128 << 20

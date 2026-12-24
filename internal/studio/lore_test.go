@@ -3,8 +3,8 @@ package studio_test
 import (
 	"testing"
 
-	"task-platform/internal/sillytavern"
-	"task-platform/internal/studio"
+	"github.com/danfeideliaoji/Lore/internal/sillytavern"
+	"github.com/danfeideliaoji/Lore/internal/studio"
 )
 
 func TestMatchWorldBookEntries(t *testing.T) {

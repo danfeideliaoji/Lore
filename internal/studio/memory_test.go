@@ -12,9 +12,9 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"task-platform/internal/storymemory"
-	"task-platform/internal/studio"
-	"task-platform/internal/worldbook"
+	"github.com/danfeideliaoji/Lore/internal/storymemory"
+	"github.com/danfeideliaoji/Lore/internal/studio"
+	"github.com/danfeideliaoji/Lore/internal/worldbook"
 )
 
 const memoryCard = `{"data":{"name":"柳寒衣","first_mes":"我们约好明日去后山。","description":"一位剑客"}}`

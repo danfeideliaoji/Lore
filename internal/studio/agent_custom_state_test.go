@@ -1,7 +1,7 @@
 package studio
 
 import (
-	"task-platform/internal/storymemory"
+	"github.com/danfeideliaoji/Lore/internal/storymemory"
 	"testing"
 )
 

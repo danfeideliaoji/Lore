@@ -10,9 +10,9 @@ import (
 	"reflect"
 	"testing"
 
-	"task-platform/internal/project"
-	"task-platform/internal/storymemory"
-	"task-platform/internal/studio"
+	"github.com/danfeideliaoji/Lore/internal/project"
+	"github.com/danfeideliaoji/Lore/internal/storymemory"
+	"github.com/danfeideliaoji/Lore/internal/studio"
 )
 
 func workspace(t *testing.T, root, legacy string) *studio.Service {

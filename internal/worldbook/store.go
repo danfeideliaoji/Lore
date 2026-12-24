@@ -14,7 +14,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"task-platform/internal/sillytavern"
+	"github.com/danfeideliaoji/Lore/internal/sillytavern"
 )
 
 // Store owns one local book directory. Published books are immutable on import;

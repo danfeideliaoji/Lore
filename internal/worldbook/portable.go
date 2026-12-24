@@ -4,7 +4,7 @@ import (
 	"context"
 	"path/filepath"
 
-	"task-platform/internal/sillytavern"
+	"github.com/danfeideliaoji/Lore/internal/sillytavern"
 )
 
 // Preserve exact source bytes (the book ID is their digest). JSON

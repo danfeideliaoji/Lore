@@ -6,8 +6,8 @@ import (
 	"io"
 	"unicode/utf8"
 
+	"github.com/danfeideliaoji/Lore/internal/sillytavern"
 	"gopkg.in/yaml.v3"
-	"task-platform/internal/sillytavern"
 )
 
 func encodeEntry(bookID string, index int, entry sillytavern.BookEntry) ([]byte, error) {

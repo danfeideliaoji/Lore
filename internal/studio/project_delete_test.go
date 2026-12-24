@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"task-platform/internal/studio"
+	"github.com/danfeideliaoji/Lore/internal/studio"
 )
 
 func TestDeleteCurrentProjectHTTPRecoversAndRetriesWithoutResurrection(t *testing.T) {

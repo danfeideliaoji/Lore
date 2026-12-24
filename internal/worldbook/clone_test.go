@@ -2,7 +2,7 @@ package worldbook_test
 
 import (
 	"context"
-	"task-platform/internal/worldbook"
+	"github.com/danfeideliaoji/Lore/internal/worldbook"
 	"testing"
 )
 

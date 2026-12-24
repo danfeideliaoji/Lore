@@ -3,9 +3,9 @@ package studio
 import (
 	"bytes"
 	"encoding/json"
+	"github.com/danfeideliaoji/Lore/internal/worldbook"
 	"io"
 	"net/http"
-	"task-platform/internal/worldbook"
 )
 
 type bookCreateRequest struct {

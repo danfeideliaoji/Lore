@@ -7,7 +7,7 @@ import (
 	"testing"
 	"unicode/utf8"
 
-	"task-platform/internal/sillytavern"
+	"github.com/danfeideliaoji/Lore/internal/sillytavern"
 )
 
 func TestAgentLoreSnapshotBoundaries(t *testing.T) {

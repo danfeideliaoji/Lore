@@ -7,8 +7,8 @@ import (
 	"net/http"
 	"strconv"
 
-	"task-platform/internal/project"
-	"task-platform/internal/storymemory"
+	"github.com/danfeideliaoji/Lore/internal/project"
+	"github.com/danfeideliaoji/Lore/internal/storymemory"
 )
 
 type StateValueDocument struct {

@@ -11,8 +11,8 @@ import (
 	"strings"
 	"testing"
 
-	"task-platform/internal/storymemory"
-	"task-platform/internal/studio"
+	"github.com/danfeideliaoji/Lore/internal/storymemory"
+	"github.com/danfeideliaoji/Lore/internal/studio"
 )
 
 func TestStateSchemaHTTPVersionRetryAndRestart(t *testing.T) {

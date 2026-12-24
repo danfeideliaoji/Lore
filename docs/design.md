@@ -12,14 +12,9 @@ OpenAI 官方 `gpt-6.1-terra` 在 Chat Completions 工具请求中明确设置 `
 
 ## 系统边界
 
-长期目标是 AI 小说生成与世界型角色扮演。当前有两个独立入口：
+Lore 在本机提供网页和 HTTP 接口，只监听回环地址。浏览器把用户行动交给 Go 服务，由服务读取作品、组装上下文并调用用户配置的模型接口。
 
-| 部分 | 职责与事实来源 |
-| --- | --- |
-| Lore | 解析、世界书、作品、生成；各作品的 SQLite 数据库 `stories/story.db` 保存剧情事实，`project.json` 保存创作资料 |
-| 任务平台 | 幂等提交、租约、有界执行、重试与恢复；MySQL `tasks` 是任务当前状态的唯一事实来源 |
-
-Lore 直接调用本地服务，不要求解析/互动成为分布式任务；只在确有耗时、批量或可靠异步需要时接入平台。作品资料、世界设定和未来计划不等于已发生剧情。
+每部作品的 `project.json` 保存创作资料，`worldbooks/` 保存私有世界书，`stories/story.db` 保存剧情事件。恢复故事时重放 SQLite 中已提交的事件。大纲、世界设定和未来计划用于指导写作，只有已保存的回合才会进入剧情历史。
 
 ### Windows 启动
 
@@ -98,36 +93,6 @@ SQLite 在现有事务与哈希链中记录 branch 操作，不改表结构。�
 
 删除当前作品需确认作品名，服务端检查当前作品/故事/资料版本并拒绝生成中或恢复状态。先选中其他作品并关闭原日志，再把完整目录移动到作品根 `.trash/<作品ID>/`，保留角色卡、私有世界书、手稿和故事用于恢复；只剩一个时先建「新作品」空作品。选择文件与移动分别提交，移动失败可能已切换但不能宣称原作品已删除；客户端读回列表确认，结果未知时停止写入并重启。两步之间崩溃只会使原作品仍在列表，重启选中有效替代作品。已回收 ID 不可由旧创建请求复活，重复确认只读返回当前作品；取消/失败保留浏览器草稿，确认完成才清理。回收目录不进入作品列表，本次不提供永久清空或网页恢复。
 
-## 任务平台不变量
-
-1. 同一幂等键只对应一个逻辑任务；比较 `task_type`、原始 payload 字节和 `max_attempts`，不能只比摘要。payload 不重新序列化；trace 不属于幂等元组。
-2. 只有成功领取才递增 attempt 和 fencing token；二者仅在单任务内单调，不能当跨任务全局版本。
-3. 续租和结果写校验 `task_id/attempt/token/owner`、Running 状态及服务端有效租约。旧 attempt/token 不能覆盖新结果。
-4. 所有终态不可回退，尤其 Succeeded。取消和完成并发以 MySQL 先提交者为准。
-5. RPC 超时表示结果未知；同键重试或查事实，不能推断未执行。相同 attempt/token 的重复完成仅在已存结果字节相同时幂等确认。
-6. Redis 丢失不能丢持久任务；MySQL 状态提交后才尽力更新投影，失败由启动和周期恢复修复。
-7. RPC、扫描、Worker 槽位、后台 Goroutine、输入/输出均有界。执行语义是 at-least-once，Handler 必须自行保护副作用。
-
-状态转移：
-
-```text
-Pending / 到期 RetryWaiting → Running
-Running → Succeeded / RetryWaiting / Failed / Cancelled
-Pending / RetryWaiting → Cancelled
-```
-
-初始 attempt/token 为 0，`max_attempts` 包含首次执行。当前 Acquire 直接在 MySQL 短事务中以 `FOR UPDATE SKIP LOCKED` 选择到期、类型匹配且有剩余尝试的任务；Redis 接口只有投影写入/删除，不参与候选读取。
-
-可重试失败或租约过期：有剩余尝试时进入 RetryWaiting，否则 Failed；清理租约。退避上限为 `min(max_backoff, base_backoff * 2^(attempt-1))`，实际延迟在 `[0, cap]` 均匀采样，防溢出。Clock 与随机源可替换。
-
-任务条件写与 `task_attempts` 审计同一 MySQL 事务，审计失败回滚。审计不是调度或状态恢复来源；业务表 `order_fulfillments` 使用独立事务，不直接修改任务表。schema 变更通过版本化 migration，应用只 Ping，不隐式升级。
-
-## 执行与运维约束
-
-Worker 普通轮询，固定槽位，满载停止领取；只运行静态受信任 Go Handler。关闭、续租拒绝和本地保守租约截止会取消 context；服务端取消通常由下一次续租传达。Handler 必须响应取消，Go 不能强制终止忽略 context 的 goroutine；外部程序使用 `exec.CommandContext` 与参数数组。
-
-任务 RPC 强制 TLS 1.3 双向认证；Lore 仅监听回环 HTTP，没有公网身份体系。观测只使用固定低基数标签，不记录任务/业务 ID、幂等键、原文 payload、结果、错误文本或 owner；trace、指标和监控失败不参与状态决策。
-
 ## 容量
 
 | 对象 | 边界 |
@@ -142,10 +107,10 @@ Worker 普通轮询，固定槽位，满载停止领取；只运行静态受信�
 | 作品 Skill | 每作品 16 项；ID 最多 80 字符；文本受作品元数据及阶段上下文容量约束 |
 | 作品备份 | 32 份热备份；ZIP 归档合计 128 MiB、最多 1024 份；刷盘与独立 SHA-256 读回通过后才清理热副本，满或未知时停止写入 |
 
-世界书文件容量见 [世界书说明](worldbook-markdown.md)，任务平台可调上限见 [运行配置](task-platform.md)。
+世界书文件容量见 [世界书说明](worldbook-markdown.md)。
 
 ## 范围与验收
 
-未实现自动章节生成、小说/RP 分类、向量记忆、多 Agent 协作、图片资产和生产导入预览。任务 MVP 排除 DAG、Cron、多租户计费、任意代码沙箱、自研 Raft、完整任务管理后台、Operator、多 Coordinator 高可用；未经明确授权不扩展。
+当前支持互动续写、角色扮演和剧情分支。自动章节生成、向量记忆、多 Agent 协作和图片资产管理尚未实现。
 
-改状态机、租约或并发必须运行普通和 race 测试，覆盖幂等、token、过期、重复 RPC、迟到、崩溃、重启与取消/完成竞争。模拟、工程和真实模型结果分别记录；当前证据见 [实施地图](implementation.md)。
+修改回合提交、存档或并发逻辑时，请运行普通测试和竞态检测，覆盖重复提交、生成取消、分支隔离、迟到响应及重启恢复。模拟模型用于验证工程行为，长篇叙事质量需单独评估。详见[实施地图](implementation.md)。

@@ -1,8 +1,8 @@
 package studio
 
 import (
+	"github.com/danfeideliaoji/Lore/internal/sillytavern"
 	"strings"
-	"task-platform/internal/sillytavern"
 	"testing"
 )
 

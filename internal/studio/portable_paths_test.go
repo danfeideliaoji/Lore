@@ -6,8 +6,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"task-platform/internal/storymemory"
-	"task-platform/internal/worldbook"
+	"github.com/danfeideliaoji/Lore/internal/storymemory"
+	"github.com/danfeideliaoji/Lore/internal/worldbook"
 )
 
 func TestProjectWorksAfterRelocation(t *testing.T) {

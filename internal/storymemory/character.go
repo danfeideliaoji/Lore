@@ -5,7 +5,7 @@ import (
 	"errors"
 	"unicode/utf8"
 
-	"task-platform/internal/sillytavern"
+	"github.com/danfeideliaoji/Lore/internal/sillytavern"
 )
 
 var ErrInvalidCharacter = errors.New("主角色名称不能为空且最多 512 字符，设定正文必须为有效文字")

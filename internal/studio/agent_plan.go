@@ -4,8 +4,8 @@ package studio
 
 import (
 	"fmt"
+	"github.com/danfeideliaoji/Lore/internal/storymemory"
 	"strings"
-	"task-platform/internal/storymemory"
 	"unicode/utf8"
 )
 

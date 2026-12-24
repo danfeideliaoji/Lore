@@ -1,9 +1,9 @@
 package studio_test
 
 import (
+	"github.com/danfeideliaoji/Lore/internal/sillytavern"
+	"github.com/danfeideliaoji/Lore/internal/studio"
 	"strings"
-	"task-platform/internal/sillytavern"
-	"task-platform/internal/studio"
 	"testing"
 )
 

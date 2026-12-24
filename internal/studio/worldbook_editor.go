@@ -3,8 +3,8 @@ package studio
 import (
 	"context"
 	"errors"
-	"task-platform/internal/storymemory"
-	"task-platform/internal/worldbook"
+	"github.com/danfeideliaoji/Lore/internal/storymemory"
+	"github.com/danfeideliaoji/Lore/internal/worldbook"
 )
 
 type WorldBookChoice struct {

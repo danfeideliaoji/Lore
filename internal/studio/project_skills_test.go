@@ -12,8 +12,8 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"task-platform/internal/project"
-	"task-platform/internal/studio"
+	"github.com/danfeideliaoji/Lore/internal/project"
+	"github.com/danfeideliaoji/Lore/internal/studio"
 )
 
 func TestProjectSkillFullTextSelectionRecoveryAndConfirmedRetry(t *testing.T) {

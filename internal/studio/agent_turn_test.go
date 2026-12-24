@@ -11,7 +11,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"task-platform/internal/studio"
+	"github.com/danfeideliaoji/Lore/internal/studio"
 )
 
 func agentReply(w http.ResponseWriter, narrative, arguments string) {

@@ -15,7 +15,6 @@
 .model-config-save-*
 !.env.example
 !.env.*.example
-/dev/certs/
 /.tmp-*/
 /.worktrees/
 
@@ -43,7 +42,7 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
-# Local exports, relocated story databases and development certificates
+# Local exports, relocated story databases and private keys
 /lore
 *.db
 *.db-wal

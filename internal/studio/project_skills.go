@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"task-platform/internal/project"
+	"github.com/danfeideliaoji/Lore/internal/project"
 )
 
 func projectSkillContext(skills []project.Skill) string {

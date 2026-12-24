@@ -3,12 +3,12 @@ package studio
 import (
 	"encoding/json"
 	"errors"
+	"github.com/danfeideliaoji/Lore/internal/project"
+	"github.com/danfeideliaoji/Lore/internal/storymemory"
 	"io"
 	"net/http"
 	"strconv"
 	"strings"
-	"task-platform/internal/project"
-	"task-platform/internal/storymemory"
 )
 
 // Server exposes HTTP endpoints for the Lore web application.

@@ -4,8 +4,8 @@ import (
 	"context"
 	"fmt"
 
-	"task-platform/internal/storymemory"
-	"task-platform/internal/worldbook"
+	"github.com/danfeideliaoji/Lore/internal/storymemory"
+	"github.com/danfeideliaoji/Lore/internal/worldbook"
 )
 
 // LoadWorldBook binds a local book to the current card and starts a fresh story.

@@ -5,8 +5,8 @@ package studio
 import (
 	"encoding/json"
 	"fmt"
+	"github.com/danfeideliaoji/Lore/internal/storymemory"
 	"strings"
-	"task-platform/internal/storymemory"
 )
 
 type agentReceipt struct {

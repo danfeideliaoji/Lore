@@ -4,13 +4,13 @@ import (
 	"bytes"
 	"encoding/json"
 	"errors"
+	"github.com/danfeideliaoji/Lore/internal/project"
+	"github.com/danfeideliaoji/Lore/internal/storymemory"
+	"github.com/danfeideliaoji/Lore/internal/worldbook"
 	"io"
 	"net/http"
 	"os"
 	"strconv"
-	"task-platform/internal/project"
-	"task-platform/internal/storymemory"
-	"task-platform/internal/worldbook"
 )
 
 func (s *Server) handleWorldBooks(w http.ResponseWriter, r *http.Request) {

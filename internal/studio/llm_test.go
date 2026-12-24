@@ -8,7 +8,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"task-platform/internal/studio"
+	"github.com/danfeideliaoji/Lore/internal/studio"
 )
 
 func TestLLMClient(t *testing.T) {

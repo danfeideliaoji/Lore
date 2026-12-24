@@ -6,7 +6,7 @@ import (
 	"errors"
 	"testing"
 
-	"task-platform/internal/sillytavern"
+	"github.com/danfeideliaoji/Lore/internal/sillytavern"
 )
 
 func TestCharacterUpdatePreservesStoryAndSourceAndRestores(t *testing.T) {

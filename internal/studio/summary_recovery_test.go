@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"task-platform/internal/storymemory"
+	"github.com/danfeideliaoji/Lore/internal/storymemory"
 )
 
 func summaryRecoveryClient(fn func(ChatCompletionRequest) (string, string)) *LLMClient {

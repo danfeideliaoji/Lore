@@ -5,8 +5,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"task-platform/internal/studio"
-	"task-platform/internal/worldbook"
+	"github.com/danfeideliaoji/Lore/internal/studio"
+	"github.com/danfeideliaoji/Lore/internal/worldbook"
 )
 
 // A selected project always wins over old saves and optional preloads.

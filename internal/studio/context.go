@@ -5,7 +5,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"task-platform/internal/sillytavern"
+	"github.com/danfeideliaoji/Lore/internal/sillytavern"
 )
 
 // Default context budgeting limits (in Unicode runes).

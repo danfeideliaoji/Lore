@@ -1,0 +1,80 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: task-platform-migration
+  namespace: task-platform-study
+  labels:
+    app.kubernetes.io/name: migration
+    app.kubernetes.io/part-of: task-platform
+spec:
+  backoffLimit: 3
+  activeDeadlineSeconds: 300
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: migration
+        app.kubernetes.io/part-of: task-platform
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: migration
+          image: mysql:8.4
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: MYSQL_PWD
+              valueFrom:
+                secretKeyRef:
+                  name: task-platform-runtime
+                  key: mysql-root-password
+            - name: MYSQL_DATABASE
+              value: task_platform
+          command: ["/bin/sh", "-ec"]
+          args:
+            - |
+              for attempt in $(seq 1 60); do
+                if mysqladmin ping --protocol=tcp --host=mysql --user=root --silent; then
+                  break
+                fi
+                if [ "$attempt" = "60" ]; then
+                  echo "MySQL did not become ready" >&2
+                  exit 1
+                fi
+                sleep 2
+              done
+              task_count="$(mysql --host=mysql --user=root --database=information_schema --skip-column-names -e "SELECT COUNT(*) FROM tables WHERE table_schema = '$MYSQL_DATABASE' AND table_name = 'tasks';")"
+              if [ "$task_count" = "0" ]; then
+                mysql --host=mysql --user=root --database="$MYSQL_DATABASE" < /migrations/000001_create_tasks.up.sql
+              fi
+              fulfillment_count="$(mysql --host=mysql --user=root --database=information_schema --skip-column-names -e "SELECT COUNT(*) FROM tables WHERE table_schema = '$MYSQL_DATABASE' AND table_name = 'order_fulfillments';")"
+              if [ "$fulfillment_count" = "0" ]; then
+                mysql --host=mysql --user=root --database="$MYSQL_DATABASE" < /migrations/000002_create_order_fulfillments.up.sql
+              fi
+              trace_column_count="$(mysql --host=mysql --user=root --database=information_schema --skip-column-names -e "SELECT COUNT(*) FROM columns WHERE table_schema = '$MYSQL_DATABASE' AND table_name = 'tasks' AND column_name = 'trace_parent';")"
+              if [ "$trace_column_count" = "0" ]; then
+                mysql --host=mysql --user=root --database="$MYSQL_DATABASE" < /migrations/000003_add_task_trace_context.up.sql
+              fi
+              attempt_count="$(mysql --host=mysql --user=root --database=information_schema --skip-column-names -e "SELECT COUNT(*) FROM tables WHERE table_schema = '$MYSQL_DATABASE' AND table_name = 'task_attempts';")"
+              if [ "$attempt_count" = "0" ]; then
+                mysql --host=mysql --user=root --database="$MYSQL_DATABASE" < /migrations/000004_create_task_attempts.up.sql
+              fi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+            seccompProfile:
+              type: RuntimeDefault
+          resources:
+            requests:
+              cpu: 25m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          volumeMounts:
+            - name: migrations
+              mountPath: /migrations
+              readOnly: true
+      volumes:
+        - name: migrations
+          configMap:
+            name: task-platform-migrations

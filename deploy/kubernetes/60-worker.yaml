@@ -1,0 +1,84 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker
+  namespace: task-platform-study
+  labels:
+    app.kubernetes.io/name: worker
+    app.kubernetes.io/part-of: task-platform
+spec:
+  replicas: 3
+  revisionHistoryLimit: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: worker
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: worker
+        app.kubernetes.io/part-of: task-platform
+    spec:
+      terminationGracePeriodSeconds: 15
+      securityContext:
+        runAsUser: 65532
+        runAsGroup: 65532
+        fsGroup: 65532
+      containers:
+        - name: worker
+          image: task-platform:k8s-study
+          imagePullPolicy: IfNotPresent
+          command: ["/app/worker"]
+          envFrom:
+            - configMapRef:
+                name: task-platform-config
+          env:
+            - name: TASK_PLATFORM_FULFILLMENT_MYSQL_DSN
+              valueFrom:
+                secretKeyRef:
+                  name: task-platform-runtime
+                  key: fulfillment-mysql-dsn
+          ports:
+            - name: metrics
+              containerPort: 9090
+          startupProbe:
+            tcpSocket:
+              port: metrics
+            periodSeconds: 2
+            timeoutSeconds: 1
+            failureThreshold: 45
+          readinessProbe:
+            tcpSocket:
+              port: metrics
+            periodSeconds: 3
+            timeoutSeconds: 1
+            failureThreshold: 3
+          livenessProbe:
+            tcpSocket:
+              port: metrics
+            periodSeconds: 10
+            timeoutSeconds: 1
+            failureThreshold: 3
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            seccompProfile:
+              type: RuntimeDefault
+          resources:
+            requests:
+              cpu: 25m
+              memory: 32Mi
+            limits:
+              cpu: 250m
+              memory: 128Mi
+          volumeMounts:
+            - name: certs
+              mountPath: /certs
+              readOnly: true
+      volumes:
+        - name: certs
+          secret:
+            secretName: task-platform-mtls
+            defaultMode: 288

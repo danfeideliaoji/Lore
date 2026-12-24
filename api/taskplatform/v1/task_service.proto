@@ -1,0 +1,110 @@
+syntax = "proto3";
+
+package taskplatform.v1;
+
+option go_package = "task-platform/api/taskplatform/v1;taskplatformv1";
+
+import "google/protobuf/duration.proto";
+import "google/protobuf/timestamp.proto";
+
+service TaskService {
+  rpc SubmitTask(SubmitTaskRequest) returns (SubmitTaskResponse);
+  rpc GetTask(GetTaskRequest) returns (GetTaskResponse);
+  rpc CancelTask(CancelTaskRequest) returns (CancelTaskResponse);
+  rpc AcquireTask(AcquireTaskRequest) returns (AcquireTaskResponse);
+  rpc RenewLease(RenewLeaseRequest) returns (RenewLeaseResponse);
+  rpc CompleteTask(CompleteTaskRequest) returns (CompleteTaskResponse);
+  rpc FailTask(FailTaskRequest) returns (FailTaskResponse);
+}
+
+message Task {
+  string task_id = 1;
+  string idempotency_key = 2;
+  string task_type = 3;
+  bytes payload = 4;
+  string state = 5;
+  uint64 attempt = 6;
+  uint64 fencing_token = 7;
+  string lease_owner = 8;
+  google.protobuf.Timestamp lease_expires_at = 9;
+  uint64 max_attempts = 10;
+  google.protobuf.Timestamp next_run_at = 11;
+  bytes result = 12;
+  bytes last_error = 13;
+  uint64 version = 14;
+  google.protobuf.Timestamp created_at = 15;
+  google.protobuf.Timestamp updated_at = 16;
+  string trace_parent = 17;
+  string trace_state = 18;
+}
+
+message Lease {
+  string task_id = 1;
+  uint64 attempt = 2;
+  uint64 fencing_token = 3;
+}
+
+message SubmitTaskRequest {
+  string idempotency_key = 1;
+  string task_type = 2;
+  bytes payload = 3;
+  uint64 max_attempts = 4;
+}
+
+message SubmitTaskResponse {
+  Task task = 1;
+  bool created = 2;
+}
+
+message GetTaskRequest {
+  string task_id = 1;
+}
+
+message GetTaskResponse {
+  Task task = 1;
+}
+
+message CancelTaskRequest {
+  string task_id = 1;
+}
+
+message CancelTaskResponse {
+  Task task = 1;
+}
+
+message AcquireTaskRequest {
+  repeated string task_types = 1;
+  google.protobuf.Duration lease_duration = 2;
+}
+
+message AcquireTaskResponse {
+  Task task = 1;
+}
+
+message RenewLeaseRequest {
+  Lease lease = 1;
+  google.protobuf.Duration lease_duration = 2;
+}
+
+message RenewLeaseResponse {
+  Task task = 1;
+}
+
+message CompleteTaskRequest {
+  Lease lease = 1;
+  bytes result = 2;
+}
+
+message CompleteTaskResponse {
+  Task task = 1;
+}
+
+message FailTaskRequest {
+  Lease lease = 1;
+  bool retryable = 2;
+  bytes last_error = 3;
+}
+
+message FailTaskResponse {
+  Task task = 1;
+}

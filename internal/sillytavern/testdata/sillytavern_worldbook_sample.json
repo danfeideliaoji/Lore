@@ -1,0 +1,46 @@
+{
+  "name": "Chronicles of Aethelgard",
+  "description": "Historical records and geography of the realm.",
+  "scan_depth": 2,
+  "token_budget": 2048,
+  "recursive_scanning": false,
+  "extensions": {
+    "world_info_version": 1
+  },
+  "entries": {
+    "0": {
+      "uid": 0,
+      "key": ["aethelgard", "realm"],
+      "keysecondary": ["history"],
+      "comment": "The Ancient Realm",
+      "content": "Aethelgard is an ancient continent founded three thousand years ago.",
+      "constant": false,
+      "selective": true,
+      "order": 100,
+      "position": 0,
+      "disable": false
+    },
+    "1": {
+      "uid": 1,
+      "key": ["highspire", "capital"],
+      "comment": "Capital City",
+      "content": "Highspire is the radiant capital perched upon white cliffs.",
+      "constant": false,
+      "selective": true,
+      "order": 101,
+      "position": 0,
+      "disable": false
+    },
+    "2": {
+      "uid": 2,
+      "key": ["shadowmire", "forbidden"],
+      "comment": "Shadowmire Marsh",
+      "content": "A cursed marshland where forbidden magics linger.",
+      "constant": false,
+      "selective": true,
+      "order": 102,
+      "position": 0,
+      "disable": true
+    }
+  }
+}

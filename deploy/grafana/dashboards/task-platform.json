@@ -1,0 +1,16 @@
+{
+  "annotations": {"list": []},
+  "editable": false,
+  "panels": [
+    {"type":"timeseries","title":"Tasks by State","targets":[{"expr":"sum by (state) (task_platform_tasks_by_state)","legendFormat":"{{state}}"}],"gridPos":{"h":8,"w":12,"x":0,"y":0}},
+    {"type":"timeseries","title":"Handler Outcomes","targets":[{"expr":"sum by (outcome) (rate(task_platform_handler_executions_total[1m]))","legendFormat":"{{outcome}}"}],"gridPos":{"h":8,"w":12,"x":12,"y":0}},
+    {"type":"stat","title":"Active Worker Tasks","targets":[{"expr":"sum(task_platform_worker_active_tasks)"}],"gridPos":{"h":7,"w":12,"x":0,"y":8}},
+    {"type":"stat","title":"Lease Rejections / min","targets":[{"expr":"sum(rate(task_platform_lease_rejections_total[1m])) * 60"}],"gridPos":{"h":7,"w":12,"x":12,"y":8}}
+  ],
+  "schemaVersion": 39,
+  "tags": ["task-platform"],
+  "templating": {"list": []},
+  "time": {"from":"now-15m","to":"now"},
+  "title": "Task Platform",
+  "uid": "task-platform"
+}

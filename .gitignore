@@ -1,0 +1,60 @@
+# Build and test outputs
+/bin/
+/output/
+*.exe
+*.exe~
+*.test
+*.out
+/coverage/
+
+# Local runtime data, credentials and isolated test workspaces
+/data/
+.env
+.env.*
+.model-config.json
+.model-config-save-*
+!.env.example
+!.env.*.example
+/dev/certs/
+/.tmp-*/
+/.worktrees/
+
+# Dependency and interpreter caches
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.cache/
+
+# Local attachments and presentation scratch files
+/.codex-remote-attachments/
+/.ppt-edit-*/
+
+# Local reports, screenshots, run evidence and source/document snapshots
+/artifacts/
+/docs/verification-history.md
+
+# Editor and OS files
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Local exports, relocated story databases and development certificates
+/lore
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+story.jsonl
+*-上下文.json
+*.log
+*.key
+*.pem
+*.p12
+*.pfx

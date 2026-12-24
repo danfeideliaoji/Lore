@@ -1,0 +1,12 @@
+* text=auto
+*.go text eol=lf
+*.proto text eol=lf
+*.png binary
+
+# Keep local development records out of git archive.
+/AGENTS.md export-ignore
+/docs/handoffs export-ignore
+/docs/superpowers export-ignore
+/docs/verification-history.md export-ignore
+/docs/frontend-workbench-plan.md export-ignore
+/docs/worldbook-entry-creation-plan.md export-ignore

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lore</title>
+  <link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+  <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M6 7.5v9M18 7.5c0 7-12 3-12 9"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v15"/></symbol>
+    <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 4v16"/></symbol>
+    <symbol id="i-story" viewBox="0 0 24 24"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5Z"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Zm0 0v6h6M8 13h8m-8 4h5"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3m1-16a3 3 0 0 1 0 6m2 4a5 5 0 0 1 3 4v2"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16M8 4v6m8 4v6"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5m10-3A8 8 0 0 0 5 6L4 8m16 8-1 2a8 8 0 0 1-14-3"/></symbol>
+    <symbol id="i-focus" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  </defs></svg>
+  <a class="skip-link" href="#composerInput">跳到行动输入框</a>
+  <div class="denova-app" id="workbench">
+    <aside class="denova-sidebar" id="workbenchSidebar" aria-label="作品导航">
+      <div class="sidebar-brand-row"><div class="sidebar-brand"><span class="sidebar-brand-icon">✦</span><span>Lore</span></div><button id="closeSidebarBtn" class="icon-button mobile-only" type="button" aria-label="关闭导航"><svg class="icon"><use href="#i-close"/></svg></button></div>
+      <button id="projectBtn" class="sidebar-book-picker" type="button"><span class="project-picker-icon"><svg class="icon"><use href="#i-book"/></svg></span><span class="book-picker-copy"><span id="sidebarProjectName" class="book-name">我的作品</span><span class="book-caption">作品库与创作资料</span></span><svg class="icon small-icon"><use href="#i-chevron"/></svg></button>
+      <div class="sidebar-scroll">
+        <p class="nav-caption">工作空间</p>
+        <nav class="sidebar-nav" aria-label="工作空间">
+          <button id="storyNavBtn" class="nav-item active" type="button" aria-current="page"><svg class="icon"><use href="#i-story"/></svg><span>互动故事</span><span id="sidebarTurnCount" class="nav-count">0</span></button>
+          <button class="nav-item" data-project-page="details" type="button"><svg class="icon"><use href="#i-file"/></svg><span>作品资料</span></button>
+          <button class="nav-item" data-project-page="outline" type="button"><svg class="icon"><use href="#i-file"/></svg><span>故事大纲</span></button>
+          <button class="nav-item" data-project-page="skills" type="button"><svg class="icon"><use href="#i-people"/></svg><span>Skill</span></button>
+          <button id="worldbookBtn" class="nav-item" type="button"><svg class="icon"><use href="#i-book"/></svg><span>世界书</span></button>
+        </nav>
+        <div class="sidebar-section-heading"><p class="nav-caption">最近回合</p><span class="tiny-label">当前故事</span></div>
+        <nav id="turnNavigation" class="turn-navigation" aria-label="最近回合"><p class="sidebar-empty">故事开始后，在这里回看足迹。</p></nav>
+        <section class="sidebar-character"><p class="nav-caption">当前主角色</p><button id="chooseCardBtn" class="character-picker" type="button"><span id="characterInitial" class="character-avatar">人</span><span class="book-picker-copy"><span id="bookName" class="book-name">选择角色卡</span><span class="book-caption">导入 JSON / PNG</span></span><span class="character-add">＋</span></button></section>
+      </div>
+      <div class="sidebar-bottom"><button id="refreshBtn" class="nav-item" type="button"><svg class="icon"><use href="#i-refresh"/></svg><span>读取存档</span></button><button id="settingsBtn" class="nav-item" type="button"><svg class="icon"><use href="#i-settings"/></svg><span>模型设置</span><span id="modelStatusDot" class="status-dot"></span></button><div class="sidebar-storage"><span class="status-dot connected"></span><span id="saveState">正在连接</span><span class="brand-reference">参考 Denova</span></div><span id="modelState" class="sr-only">请配置模型</span></div>
+    </aside>
+    <main class="denova-workspace" id="workspaceMain">
+      <header class="denova-topbar">
+        <div class="topbar-left"><button id="toggleSidebarBtn" class="icon-button" type="button" aria-label="收起作品导航" aria-controls="workbenchSidebar" aria-expanded="true"><svg class="icon"><use href="#i-panel"/></svg></button><button id="projectName" class="breadcrumb-project" type="button">作品</button><span class="breadcrumb-divider">/</span><span class="topbar-label">互动故事</span></div>
+        <div class="topbar-actions"><button id="focusModeBtn" class="icon-button" type="button" aria-label="专注阅读" aria-pressed="false" title="专注阅读"><svg class="icon"><use href="#i-focus"/></svg></button><details id="readingMenu" class="reading-menu"><summary class="icon-button" aria-label="阅读设置" title="阅读设置">Aa</summary><div class="reading-popover"><h2>阅读设置</h2><p>正文字号</p><div class="segmented-control" role="group" aria-label="正文字号"><button type="button" data-reading-size="small" aria-pressed="false">小</button><button type="button" data-reading-size="medium" aria-pressed="true">中</button><button type="button" data-reading-size="large" aria-pressed="false">大</button></div><p>正文字体</p><div class="segmented-control" role="group" aria-label="正文字体"><button type="button" data-reading-font="sans" aria-pressed="true">黑体</button><button type="button" data-reading-font="serif" aria-pressed="false">宋体</button></div><p>界面外观</p><div class="segmented-control" role="group" aria-label="界面外观"><button type="button" data-reading-theme="dark" aria-pressed="true">深色</button><button type="button" data-reading-theme="light" aria-pressed="false">浅色</button></div></div></details><span class="toolbar-divider"></span><button id="toggleConsoleBtn" class="game-console-toggle-btn" aria-label="故事控制台" aria-controls="storyConsole" aria-expanded="true" type="button"><svg class="icon"><use href="#i-right"/></svg><span>故事控制台</span></button></div>
+      </header>
+      <div class="denova-body-split">
+        <section class="story-stage-pane" aria-label="故事正文">
+          <div class="stage-toolbar"><div class="stage-story-label"><span class="status-dot connected"></span><span id="storyName">新故事</span><span id="storyProgress" class="tiny-label">尚未开始</span></div><button id="branchBtn" class="subtle-button" type="button" hidden aria-haspopup="dialog"><svg class="icon small-icon" aria-hidden="true"><use href="#i-branch"/></svg>剧情树<span id="branchActive"></span></button><button id="restartBtn" class="subtle-button" type="button"><svg class="icon small-icon"><use href="#i-refresh"/></svg>重新开始</button></div>
+          <div id="openingPanel" class="opening-panel" hidden><div class="opening-picker"><label class="sr-only" for="openingSelect">故事开场</label><select id="openingSelect" aria-label="故事开场"></select><button id="openingApplyBtn" type="button" class="subtle-button" disabled>选择开场并重开</button></div><p id="openingNotice" class="form-hint" hidden></p></div>
+          <div class="story-stage-scroll" id="storyScroll" tabindex="0" aria-label="故事阅读区"><div class="story-stage-canvas" id="storyCanvas"><section class="empty-story"><div class="story-kicker">互动故事</div><h2>故事，从一个角色开始。</h2><p>正在读取本地故事存档…</p></section></div><section id="liveTurn" class="story-stage-canvas live-turn" aria-label="生成中的回合" hidden></section></div>
+          <button id="jumpLatestBtn" class="jump-latest" type="button" hidden>↓ 回到最新回合</button>
+          <div class="composer-dock" id="composerDock">
+            <div id="errorNotice" class="error-notice" role="alert" hidden></div>
+            <div id="pendingNotice" class="pending-notice" hidden><span id="pendingLabel">上次行动尚待确认</span><button id="checkReplyBtn" class="quiet-button" type="button">检查回复</button><button id="retryBtn" class="quiet-button" type="button">重试原行动</button></div>
+            <form id="actionForm" class="composer-container">
+              <div id="playModeControls" class="composer-perspective" hidden>
+                <label for="playMode">下轮玩法</label>
+                <select id="playMode"><option value="world">世界模式</option><option value="roleplay">角色扮演</option></select>
+                <input id="roleplayCharacter" type="text" aria-label="扮演角色" placeholder="角色名" maxlength="512" hidden>
+                <label class="composer-target" for="targetChars">生成字数 <input id="targetChars" type="number" value="2000" min="1" max="8000" step="1" inputmode="numeric" required title="本轮正文长度参考，实际字数由模型决定"> 字</label>
+              </div>
+              <label class="sr-only" for="composerInput">你的行动</label><textarea id="composerInput" class="composer-input" rows="2" aria-label="你的行动" placeholder="写下你的行动，让故事继续…" aria-describedby="actionLength"></textarea><div class="composer-toolbar"><button id="modelName" class="composer-model-pill" type="button" title="模型设置">模型设置</button><span id="planningBadge" class="planning-badge">故事计划开启</span><span id="actionLength" class="action-length">0 / 2000</span><button id="composerSendBtn" class="composer-send-btn" type="submit" disabled>发送</button></div>
+            </form>
+            <div class="composer-foot"><span id="composerStatus" class="composer-status" role="status" aria-live="polite">正在读取故事存档…</span><button id="syncBtn" class="subtle-button" type="button">检查存档</button><span class="key-hint">Enter 发送 · Shift+Enter 换行</span></div>
+          </div>
+        </section>
+        <aside id="storyConsole" class="story-console-pane" aria-label="故事控制台">
+          <header class="console-header"><div><h2>故事控制台</h2><p>设定、状态与下一步</p></div><button id="closeConsoleBtn" class="icon-button" type="button" aria-label="关闭控制台"><svg class="icon"><use href="#i-close"/></svg></button></header>
+          <div class="console-nav-tabs" id="consoleTabs" role="tablist" aria-label="故事控制台分类"><button id="consoleTab-overview" role="tab" aria-selected="true" aria-controls="consolePanel-overview" tabindex="0" type="button">概览</button><button id="consoleTab-state" role="tab" aria-selected="false" aria-controls="consolePanel-state" tabindex="-1" type="button">当前状态</button><button id="consoleTab-plan" role="tab" aria-selected="false" aria-controls="consolePanel-plan" tabindex="-1" type="button">故事计划</button></div>
+          <div class="console-body">
+            <div id="consolePanel-overview" role="tabpanel" aria-labelledby="consoleTab-overview"><section class="story-overview"><span class="section-eyebrow">当前进度</span><strong id="overviewLocation">等待故事开始</strong><div class="overview-metrics"><span><b id="overviewTurn">0</b>已存回合</span><span><b id="overviewLore">0</b>本轮设定</span><span><b id="overviewCalls">—</b>本轮调用</span></div></section><section class="console-card"><h2>主角色</h2><h3 id="cardName">尚未选择角色卡</h3><p id="cardDescription" class="muted-copy">选择角色卡，载入人物与背景。</p><p id="cardWarnings" class="form-hint"></p><button id="mobileCardBtn" class="text-button" type="button">选择 / 更换角色卡 →</button></section><section class="console-card"><div class="worldbook-card-heading"><h2>本轮世界书</h2><button id="consoleWorldbookBtn" class="subtle-button" type="button">查看全部</button></div><div id="loreContent"></div><button id="mobileWorldbookBtn" class="text-button" type="button">打开世界书编辑器 →</button></section><section class="console-card"><h2>剧情记忆</h2><p id="summaryCaption" class="console-caption"></p><p id="summaryText" class="muted-copy"></p></section></div>
+            <div id="consolePanel-state" role="tabpanel" aria-labelledby="consoleTab-state" hidden><div class="panel-intro"><h3>已发生的剧情</h3><p>地点、物品和人物信息随回合保存。</p><button id="stateSchemaOpen" type="button" class="quiet-button">配置状态字段</button><button id="stateValueOpen" type="button" class="quiet-button">设置状态值</button></div><section class="console-card"><p id="stateCaption" class="console-caption"></p><div id="stateContent"></div></section></div>
+            <div id="consolePanel-plan" role="tabpanel" aria-labelledby="consoleTab-plan" hidden><div class="panel-intro"><h3>为后续故事留一条线</h3><p>计划可以沿用与调整，已发生的事以正文和当前状态为准。</p></div><section class="console-card"><div id="planContent"></div></section></div>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <button id="drawerBackdrop" class="drawer-backdrop" type="button" aria-label="关闭侧栏" tabindex="-1" hidden></button>
+  </div>
+  <input id="cardFile" type="file" accept=".json,.png,application/json,image/png" hidden>
+  <dialog id="branchDialog" class="dialog-surface" aria-labelledby="branchHeading">
+    <div class="dialog-heading"><h2 id="branchHeading">剧情树 <span id="branchCount"></span></h2><button id="closeBranches" class="subtle-button" type="button" aria-label="关闭剧情树">✕</button></div>
+    <div id="branchTree" aria-label="故事线"></div>
+    <form id="branchForm">
+      <div class="branch-form-heading"><h3 id="branchTitle">新建分支</h3><button type="button" class="subtle-button" id="cancelRename" hidden>取消重命名</button></div>
+      <div id="branchPoint"><label for="branchTurn">分叉位置</label><select id="branchTurn" class="form-input"></select></div>
+      <label for="branchName">分支名称</label>
+      <div class="branch-entry"><input id="branchName" class="form-input" required autocomplete="off" placeholder="例如，独自前往后山"><button id="branchSubmit" type="submit" class="primary-button">创建并进入</button></div>
+      <p class="form-hint">新分支从所选位置继续，原线进度保留。各线独立保存剧情、状态、摘要和计划，共用作品资料与世界书正文。</p>
+      <p id="branchError" class="error-notice" role="alert" hidden></p>
+    </form>
+  </dialog>
+  <dialog id="projectDialog" class="project-dialog" aria-labelledby="projectHeading">
+    <header class="worldbook-heading"><div><span class="section-eyebrow">创作工作台</span><h2 id="projectHeading">你的故事，都在这里</h2><p>整理作品资料和大纲，管理角色与世界书。</p></div><button id="closeProjectBtn" class="icon-button" type="button" aria-label="关闭作品工作台"><svg class="icon"><use href="#i-close"/></svg></button></header>
+    <p id="projectError" class="error-notice" role="alert" hidden></p>
+    <div class="project-workspace"><nav id="projectTabs" class="project-tabs" role="tablist" aria-label="作品资料分类" aria-orientation="vertical">
+      <button id="projectTab-library" role="tab" aria-selected="true" aria-controls="projectPanel-library" tabindex="0" type="button">作品库</button>
+      <button id="projectTab-details" role="tab" aria-selected="false" aria-controls="projectPanel-details" tabindex="-1" type="button">作品资料</button>
+      <button id="projectTab-outline" role="tab" aria-selected="false" aria-controls="projectPanel-outline" tabindex="-1" type="button">故事大纲</button>
+      <button id="projectTab-world" role="tab" aria-selected="false" aria-controls="projectPanel-world" tabindex="-1" type="button">角色与世界</button>
+      <button id="projectTab-skills" role="tab" aria-selected="false" aria-controls="projectPanel-skills" tabindex="-1" type="button">Skill</button>
+    </nav><div class="project-scroll">
+      <section id="projectPanel-library" class="project-section" role="tabpanel" aria-labelledby="projectTab-library"><div class="page-heading"><h3>作品库</h3><p>每部作品都有独立的角色、世界设定和故事存档。</p></div><div class="library-card"><h4>继续创作</h4><label for="projectSelect">选择已有作品</label><div class="project-controls"><select id="projectSelect" class="form-input"></select><button id="projectOpenBtn" class="quiet-button" type="button">打开作品</button></div></div><div class="library-card"><h4>开启一部新作品</h4><label for="projectNewTitle">新作品名称</label><div class="project-controls"><input id="projectNewTitle" class="form-input" maxlength="120" placeholder="为新的故事起个名字"><button id="projectCreateBtn" class="primary-button" type="button">新建作品</button></div></div>
+        <div class="library-card">
+          <h4>聊天上下文</h4>
+          <p class="form-hint">仅导出当前故事线的已保存对话、记忆、角色、世界书和作品资料（含 Skill）。文件为明文，请妥善保管。</p>
+          <div class="project-controls">
+            <button id="contextExport" class="quiet-button" type="button" disabled>导出上下文</button>
+            <button id="contextImport" class="quiet-button" type="button" disabled>导入上下文</button>
+            <input id="contextFile" type="file" accept=".json,application/json" hidden>
+          </div>
+          <p class="form-hint" id="contextHint" role="status">导入本应用导出的 JSON，生成独立副本，原作品保留。</p>
+        </div>
+        <div class="library-card"><h4>删除当前作品</h4><p id="projectDeleteCurrent" class="muted-copy"></p><p class="form-hint">角色卡、私有世界书、作品资料和剧情将一起移入本地回收目录。</p><button id="projectDeleteBtn" class="quiet-button danger-button" type="button" disabled>删除当前作品</button></div></section>
+      <section id="projectPanel-details" class="project-section" role="tabpanel" aria-labelledby="projectTab-details" hidden><div class="page-heading"><h3>作品资料</h3><p>这些资料会为互动故事提供创作背景。</p></div><label for="projectTitle">作品名称</label><input id="projectTitle" class="form-input" maxlength="120"><label for="projectDescription">作品简介</label><textarea id="projectDescription" class="form-input" rows="8" maxlength="2000" placeholder="这个故事关于什么？从一句话开始。"></textarea></section>
+      <section id="projectPanel-outline" class="project-section" role="tabpanel" aria-labelledby="projectTab-outline" hidden><div class="page-heading"><h3>故事大纲</h3><p>梳理主线、冲突与章节安排。大纲是创作方向，已发生的剧情由故事存档记录。</p></div><label class="sr-only" for="projectOutline">故事大纲</label><textarea id="projectOutline" class="form-input manuscript-editor" rows="20" maxlength="20000" placeholder="故事的起点、转折，以及你希望抵达的终点…"></textarea></section>
+      <section id="projectPanel-world" class="project-section" role="tabpanel" aria-labelledby="projectTab-world" hidden><div class="page-heading"><h3>角色与世界</h3><p>主角色与世界书是这部作品的基础设定。</p></div><div class="library-card"><div class="character-card-heading"><h4>当前主角色</h4><button id="primaryCharacterEditBtn" class="quiet-button" type="button" disabled>编辑主角色</button></div><p id="projectPrimary" class="muted-copy"></p></div><div class="library-card"><h4>绑定世界书</h4><p id="projectCurrentBook" class="form-hint"></p><label for="projectSourceBook">已有公共世界书</label><div class="project-controls"><select id="projectSourceBook" class="form-input"></select><button id="projectBindBook" class="quiet-button" type="button">复制并绑定</button></div><p class="form-hint">先导入主角色，再绑定世界书。作品使用自己的副本，公共原件保留。</p></div></section>
+      <section id="projectPanel-skills" class="project-section" role="tabpanel" aria-labelledby="projectTab-skills" hidden>
+        <div class="page-heading project-section-heading"><div><h3>作品 Skill</h3><p>自行编写文风说明，勾选并保存后完整发送给模型，用于后续互动回合。</p></div><div class="skill-actions"><button id="projectAddSkill" class="quiet-button" type="button">＋ 新建 Skill</button></div></div>
+        <p id="projectSkillUsage" class="form-hint" aria-live="polite"></p>
+        <div class="project-asset-grid"><div id="projectSkills" class="project-list" aria-label="Skill 列表与启用选择"></div><div>
+          <label for="projectSkillName">Skill 名称</label><input id="projectSkillName" class="form-input" placeholder="例如，细腻克制">
+          <label for="projectSkillDescription">风格介绍（可选）</label><textarea id="projectSkillDescription" class="form-input" rows="3" placeholder="可选：补充风格介绍"></textarea>
+          <label for="projectSkillContent">Markdown 文风说明</label><textarea id="projectSkillContent" class="form-input skill-content" rows="16" spellcheck="false" placeholder="写下叙事视角、语言、节奏、描写和对话风格…"></textarea>
+          <p id="projectSkillHint" class="form-hint" role="status"></p><button id="projectRemoveSkill" class="quiet-button danger-button" type="button" disabled>移除当前 Skill</button>
+        </div></div>
+      </section>
+    </div></div>
+    <footer class="project-footer"><span id="projectStatus" role="status" aria-live="polite"></span><button id="projectReloadBtn" class="quiet-button" type="button">重新读取</button><button id="projectSaveBtn" class="primary-button" type="button">保存作品资料</button></footer>
+  </dialog>
+  <dialog id="projectDeleteDialog" class="dialog-surface" aria-labelledby="projectDeleteTitle"><h2 id="projectDeleteTitle">删除当前作品？</h2><p id="projectDeleteName" class="delete-project-name"></p><p class="form-hint">角色卡、私有世界书、作品资料和全部剧情会一起移入本地回收目录。随后切换到其他作品；若没有其他作品，会创建空白新作品。</p><p id="projectDeleteDraftWarning" class="form-hint" hidden>此作品有未保存修改；确认删除也会清除这份本地草稿。</p><div class="dialog-actions"><button id="keepProjectBtn" class="quiet-button" type="button">保留作品</button><button id="confirmProjectDeleteBtn" class="quiet-button danger-button" type="button">确认删除作品</button></div></dialog>
+  <dialog id="projectDiscardDialog" class="dialog-surface" aria-labelledby="projectDiscardTitle"><h2 id="projectDiscardTitle">放弃未保存的作品资料？</h2><p class="form-hint">可以继续编辑，或放弃本次修改。</p><div class="dialog-actions"><button id="keepProjectDraft" class="quiet-button" type="button">继续编辑</button><button id="discardProjectDraft" class="primary-button" type="button">放弃修改</button></div></dialog>
+  <dialog id="configDialog" class="dialog-surface" aria-labelledby="configHeading">
+    <div class="dialog-heading"><h2 id="configHeading">模型设置</h2><button id="closeConfigBtn" class="subtle-button" type="button" aria-label="关闭模型设置">✕</button></div>
+    <form id="configForm">
+      <label for="apiBase">模型接口地址</label><input id="apiBase" class="form-input" type="url" required placeholder="https://api.example.com/v1" autocomplete="off">
+      <label for="modelInput">模型名称</label><input id="modelInput" class="form-input" type="text" required placeholder="接口支持的模型名称" autocomplete="off">
+      <label for="apiKey">API 密钥</label><input id="apiKey" class="form-input" type="password" placeholder="留空保留已有密钥" autocomplete="off">
+      <p class="form-hint">支持 OpenAI 兼容接口。设置保存在本机，重启后自动恢复；密钥不会回传页面，也不进入故事存档或浏览器存储。</p>
+      <label class="checkbox-label"><input id="clearKey" type="checkbox">清除本机保存的密钥</label>
+      <label class="checkbox-label"><input id="planningEnabled" type="checkbox" checked>复用故事计划，按需要更新</label>
+      <label for="maxTurnCalls">每轮最多调用次数</label>
+      <input id="maxTurnCalls" class="form-input" type="number" min="1" max="12" step="1" value="5" required>
+      <p class="form-hint">接口需支持工具调用。正文与状态可以一次完成，需要补交或修正时才继续调用。设置下一轮生效，规划和调用次数也会保存在本机；历史摘要按需要另行生成。</p>
+      <p id="configError" class="error-notice" role="alert"></p>
+      <div class="dialog-actions"><button id="configSaveBtn" class="primary-button" type="submit">保存模型设置</button></div>
+    </form>
+  </dialog>
+  <dialog id="characterDialog" class="character-dialog" aria-labelledby="characterHeading"><header class="worldbook-heading"><div><h2 id="characterHeading">编辑主角色</h2><p>修改当前作品的完整角色设定，保存后用于后续生成。</p></div><button id="closeCharacterBtn" class="icon-button" type="button" aria-label="关闭主角色编辑">✕</button></header><p id="characterError" class="error-notice" role="alert" hidden></p><form id="characterForm" class="character-form"><div class="character-fields"><label for="characterName">角色名称</label><input id="characterName" class="form-input" maxlength="512" required><label for="characterDescription">角色描述与设定 · 完整内容</label><textarea id="characterDescription" class="form-input character-description" rows="12" spellcheck="false"></textarea><div class="entry-key-grid"><div><label for="characterPersonality">性格</label><textarea id="characterPersonality" class="form-input" rows="5"></textarea></div><div><label for="characterScenario">场景</label><textarea id="characterScenario" class="form-input" rows="5"></textarea></div></div><details id="characterAdvanced" class="character-advanced"><summary>补充提示</summary><label class="sr-only" for="characterSystemPrompt">补充提示</label><textarea id="characterSystemPrompt" class="form-input" rows="7" spellcheck="false"></textarea></details><p class="form-hint">保存不会重开故事；角色卡原文、世界书、开场白和已有剧情保留。</p></div><footer class="project-footer"><span id="characterStatus" role="status" aria-live="polite"></span><button id="characterReloadBtn" class="quiet-button" type="button">重新读取</button><button id="characterSaveBtn" class="primary-button" type="submit" disabled>保存主角色</button></footer></form></dialog>
+  <dialog id="characterDiscardDialog" class="dialog-surface" aria-labelledby="characterDiscardHeading"><h2 id="characterDiscardHeading">放弃未保存的角色修改？</h2><p class="form-hint">当前修改还没有保存。可以继续编辑，或放弃草稿。</p><div class="dialog-actions"><button id="keepCharacterDraft" class="quiet-button" type="button">继续编辑</button><button id="discardCharacterDraft" class="primary-button" type="button">放弃修改</button></div></dialog>
+  <dialog id="worldbookDiscardDialog" class="dialog-surface" aria-labelledby="worldbookDiscardTitle">
+    <h2 id="worldbookDiscardTitle">放弃未保存的修改？</h2>
+    <p id="worldbookDiscardMessage" class="form-hint">这些修改还未保存到世界书。你可以继续编辑，或放弃修改并读取已保存内容。</p>
+    <div class="dialog-actions"><button id="keepWorldbookDraft" class="quiet-button" type="button">继续编辑</button><button id="discardWorldbookDraft" class="primary-button" type="button">放弃修改</button></div>
+  </dialog>
+  <script type="module" src="/assets/app.js"></script>
+  <dialog id="worldbookDialog" class="worldbook-dialog" aria-labelledby="worldbookHeading">
+    <header class="worldbook-heading"><div><h2 id="worldbookHeading">世界书</h2><p>先浏览设定，按需编辑。修改保存后，下一次行动生效。</p></div><button id="closeWorldbookBtn" class="subtle-button" type="button" aria-label="关闭世界书">✕</button></header>
+    <p id="worldbookError" class="error-notice worldbook-error" role="alert" hidden></p>
+    <div class="worldbook-layout">
+      <section class="worldbook-list-pane" aria-label="世界书条目列表">
+        <label for="worldbookSelect" class="sr-only">选择世界书</label><select id="worldbookSelect" class="form-input"></select>
+        <div class="worldbook-new-row"><div><strong id="worldbookListCount">设定目录</strong><span id="worldbookBinding" class="worldbook-binding"></span></div><button id="worldbookAddBtn" class="quiet-button" type="button">＋ 新增条目</button></div>
+        <form id="worldbookSearchForm" class="worldbook-search"><input id="worldbookSearch" class="form-input" type="search" maxlength="200" aria-label="搜索世界书条目" placeholder="搜索标题、触发词或正文"><button id="worldbookSearchBtn" class="quiet-button" type="submit">搜索</button></form>
+        <div class="worldbook-results"><span id="worldbookRange" aria-live="polite"></span><button id="worldbookClearSearch" class="subtle-button" type="button" hidden>清空搜索</button></div>
+        <div id="worldbookEntries" class="worldbook-entry-list"></div>
+        <footer class="worldbook-pager"><button id="worldbookPrev" class="quiet-button" type="button">上一页</button><span id="worldbookPage">0 / 0</span><button id="worldbookNext" class="quiet-button" type="button">下一页</button></footer>
+      </section>
+      <section class="worldbook-editor-pane" aria-label="世界书条目详情">
+        <p id="entryPlaceholder" class="worldbook-placeholder muted-copy">选择左侧条目，查看完整内容并修改。<br>选择其他书不会切换当前故事。</p>
+        <form id="entryForm" class="worldbook-form" hidden>
+          <div class="entry-editor-heading"><button id="entryBackBtn" class="subtle-button entry-back" type="button">← 条目列表</button><span id="entryOrdinal">条目详情</span><span id="entryDirty">修改已保存</span></div>
+          <h3 id="entryDetailTitle" class="entry-detail-title"></h3>
+          <div id="entryViewTabs" class="entry-view-tabs" role="tablist" aria-label="条目显示方式"><button id="entryReadTab" type="button" role="tab" aria-controls="entryReadView" aria-selected="true">阅读正文</button><button id="entryEditTab" type="button" role="tab" aria-controls="entryEditFields" aria-selected="false" tabindex="-1">编辑设定</button></div>
+          <article id="entryReadView" class="worldbook-reader" role="tabpanel" aria-labelledby="entryReadTab"><dl class="entry-read-meta"><div><dt>状态</dt><dd id="entryReadStatus"></dd></div><div><dt>触发词</dt><dd id="entryReadKeys"></dd></div><div><dt>辅助词</dt><dd id="entryReadSecondary"></dd></div></dl><div class="entry-read-label">设定正文</div><div id="entryReadContent" class="entry-read-content"></div></article>
+          <div id="entryEditFields" class="entry-fields-scroll" role="tabpanel" aria-labelledby="entryEditTab" hidden>
+            <label for="entryName">条目名称</label><input id="entryName" class="form-input" type="text" autocomplete="off">
+            <div class="entry-key-grid"><div><label for="entryKeys">触发词 · 每行一个</label><textarea id="entryKeys" class="form-input" rows="3"></textarea></div><div><label for="entrySecondaryKeys">辅助触发词 · 每行一个</label><textarea id="entrySecondaryKeys" class="form-input" rows="3"></textarea></div></div>
+            <label for="entryEnabled">条目状态</label><select id="entryEnabled" class="form-input"><option value="default">未指定 · 按默认规则启用</option><option value="true">启用</option><option value="false">禁用</option></select>
+            <label class="checkbox-label"><input id="entryConstant" type="checkbox">常驻（每轮注入）</label>
+            <label for="entryContent">设定正文</label><textarea id="entryContent" class="form-input entry-content" rows="12" spellcheck="false"></textarea>
+            <p class="form-hint">常驻条目每轮注入，无需触发词。禁用后暂停注入和召回。</p>
+          </div>
+          <footer class="entry-editor-actions"><span id="entryReadHint" class="form-hint"></span><button id="entryCancelNewBtn" class="quiet-button" type="button" hidden>取消新增</button><button id="entryReloadBtn" class="quiet-button" type="button">重新读取</button><button id="entrySaveBtn" class="primary-button" type="submit">保存条目</button></footer>
+        </form>
+      </section>
+    </div>
+    <footer id="worldbookStatus" class="worldbook-status" role="status" aria-live="polite"></footer>
+  </dialog>
+  <dialog id="stateSchemaDialog" class="editor-dialog" aria-labelledby="stateSchemaTitle">
+    <form id="stateSchemaForm">
+      <h2 id="stateSchemaTitle">配置故事状态字段</h2>
+      <p class="form-hint">为当前故事设置世界和人物字段。已有值必须符合新设置；字段保存后供后续回合使用。</p>
+      <label>题材预设<select id="stateSchemaPreset" class="form-input"><option value="">选择预设</option><option value="cultivation">修仙</option><option value="fantasy">西幻</option><option value="apocalypse">末世</option></select></label>
+      <button id="stateSchemaApplyPreset" class="quiet-button" type="button">添加预设字段</button>
+      <div id="stateSchemaFields"></div>
+      <p id="stateSchemaStatus" role="status" aria-live="polite"></p>
+      <button id="stateSchemaAdd" class="quiet-button" type="button">添加字段</button>
+      <button id="stateSchemaReload" class="quiet-button" type="button">放弃草稿并重读</button>
+      <button id="stateSchemaClose" class="quiet-button" type="button">关闭</button>
+      <button id="stateSchemaSave" class="primary-button" type="submit">保存字段</button>
+    </form>
+  </dialog>
+  <dialog id="stateValueDialog" class="editor-dialog" aria-labelledby="stateValueTitle">
+    <form id="stateValueForm">
+      <h2 id="stateValueTitle">设置状态值</h2>
+      <p class="form-hint">可填写初始值或修正当前值。修改会单独保存，不改写旧回合。</p>
+      <label>字段<select id="stateValueField" class="form-input"></select></label>
+      <label id="stateValueActorLabel">人物名称<input id="stateValueActor" class="form-input" maxlength="80" autocomplete="off"></label>
+      <label>状态值<textarea id="stateValueInput" class="form-input" rows="4"></textarea></label>
+      <p id="stateValueHint" class="form-hint"></p>
+      <label><input id="stateValueRemove" type="checkbox"> 移除这个值</label>
+      <p id="stateValueStatus" role="status" aria-live="polite"></p>
+      <button id="stateValueClose" class="quiet-button" type="button">关闭</button>
+      <button id="stateValueReload" class="quiet-button" type="button">放弃草稿并重读</button>
+      <button id="stateValueSave" class="primary-button" type="submit">保存状态值</button>
+    </form>
+  </dialog>
+</body>
+</html>
